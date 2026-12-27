@@ -24,10 +24,72 @@
         </p>
       </div>
     </div>
+
+    <section id="formacion" class="formacion-container">
+      <h2 class="formacion-titulo">Formación y capacitación</h2>
+      <p class="formacion-intro">
+        Capacitación continua en derecho del trabajo, derechos humanos y herramientas tecnológicas aplicadas a la práctica profesional.
+      </p>
+      <div v-for="grupo in formacion" :key="grupo.area" class="formacion-grupo">
+        <h3>{{ grupo.area }}</h3>
+        <ul class="formacion-lista">
+          <li v-for="c in grupo.certificados" :key="c.archivo" class="formacion-item">
+            <div class="formacion-datos">
+              <strong>{{ c.titulo }}</strong>
+              <span>{{ c.institucion }}</span>
+              <span class="formacion-fecha">{{ c.fecha }}</span>
+            </div>
+            <a :href="`/assets/certificados/${c.archivo}`" target="_blank" rel="noopener" class="formacion-link">Ver certificado</a>
+          </li>
+        </ul>
+      </div>
+    </section>
   </div>
 </template>
 
 <script setup>
+const formacion = [
+  {
+    area: 'Derecho del trabajo y derechos humanos',
+    certificados: [
+      {
+        titulo: 'Introducción a las Normas Internacionales del Trabajo',
+        institucion: 'Centro Internacional de Formación de la OIT (Turín)',
+        fecha: '8 de diciembre de 2026',
+        archivo: 'oit-cif-normas-internacionales-del-trabajo.pdf'
+      },
+      {
+        titulo: 'Reglas Nelson Mandela',
+        institucion: 'Oficina de las Naciones Unidas contra la Droga y el Delito (UNODC)',
+        fecha: '26 de diciembre de 2026',
+        archivo: 'unodc-reglas-nelson-mandela.pdf'
+      },
+      {
+        titulo: 'Delincuencia organizada transnacional',
+        institucion: 'Oficina de las Naciones Unidas contra la Droga y el Delito (UNODC)',
+        fecha: '7 de diciembre de 2026',
+        archivo: 'unodc-delincuencia-organizada-transnacional.pdf'
+      }
+    ]
+  },
+  {
+    area: 'Tecnología, ciberseguridad e inteligencia artificial',
+    certificados: [
+      {
+        titulo: 'Segundo Simposio Provincial de Ciberseguridad e Inteligencia Artificial',
+        institucion: 'Agencia de Innovación de Tierra del Fuego · Ushuaia (declarado de interés educativo)',
+        fecha: '16 de octubre de 2026',
+        archivo: 'simposio-ciberseguridad-ia-ushuaia.pdf'
+      },
+      {
+        titulo: 'Fall Cyber Solutions Fest 2026 — SOC Track (6 CPE)',
+        institucion: 'SANS Institute',
+        fecha: '18 de noviembre de 2026',
+        archivo: 'sans-cyber-solutions-fest-soc.pdf'
+      }
+    ]
+  }
+];
 </script>
 
 <style scoped>
@@ -35,8 +97,10 @@
   padding: 120px 20px 60px;
   min-height: 80vh;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
+  gap: 40px;
   background-color: #f9f9f9;
 }
 .perfil-container {
@@ -83,11 +147,72 @@
   margin-bottom: 15px;
   text-align: justify;
 }
+.formacion-container {
+  max-width: 900px;
+  width: 100%;
+  background: white;
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  scroll-margin-top: 100px;
+}
+.formacion-titulo {
+  font-size: 1.8rem;
+  color: #222;
+  margin-bottom: 10px;
+  border-bottom: 3px solid #f7c70a;
+  display: inline-block;
+  padding-bottom: 6px;
+}
+.formacion-intro {
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+.formacion-grupo h3 {
+  font-size: 1.1rem;
+  color: #b08d00;
+  margin: 20px 0 12px;
+}
+.formacion-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.formacion-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid #eee;
+}
+.formacion-datos {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: #555;
+}
+.formacion-datos strong { color: #222; }
+.formacion-fecha { font-size: 0.9rem; color: #888; }
+.formacion-link {
+  flex-shrink: 0;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: #f7c70a;
+  color: #222;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.formacion-link:hover { background: #e0b400; }
 @media (max-width: 768px) {
   .perfil-container {
     grid-template-columns: 1fr;
     text-align: center;
     padding: 20px;
   }
+  .formacion-container { padding: 20px; }
+  .formacion-item { flex-direction: column; align-items: flex-start; }
 }
 </style>
