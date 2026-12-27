@@ -25,23 +25,9 @@
       </div>
     </div>
 
-    <section id="credencial" class="credencial-container">
-      <h2 class="formacion-titulo">Identificación profesional</h2>
-      <p class="formacion-intro">Datos del letrado y credencial del Colegio Público de Abogados de Río Grande.</p>
-      <ul class="credencial-datos">
-        <li><strong>Nombre:</strong> Dr. Braian Isaac Geréz</li>
-        <li><strong>DNI:</strong> 31326493</li>
-        <li><strong>CUIT:</strong> 23313264939</li>
-        <li><strong>Matrícula provincial:</strong> N.º 562, Colegio Público de Abogados de Río Grande (C.P.A.R.G.), desde el 09/10/2009</li>
-        <li><strong>Matrícula federal:</strong> Corte Suprema de Justicia de la Nación, T° 58, F° 584</li>
-        <li><strong>Domicilio electrónico (Poder Judicial de Tierra del Fuego):</strong> ID 31326493</li>
-        <li><strong>Correo electrónico:</strong> estudiojuridicobg.clientes@gmail.com</li>
-      </ul>
-      <div class="credencial-imagenes">
-        <img src="/assets/credencial-frente.jpg" alt="Credencial de abogado, frente">
-        <img src="/assets/credencial-dorso.jpg" alt="Credencial de abogado, dorso">
-      </div>
-    </section>
+    <div class="ident-enlace-wrapper">
+      <router-link to="/identificacion" class="formacion-link">Identificación profesional</router-link>
+    </div>
 
     <section id="formacion" class="formacion-container">
       <h2 class="formacion-titulo">Formación y capacitación</h2>
@@ -111,19 +97,7 @@ const formacion = [
 </script>
 
 <style scoped>
-.credencial-container {
-  width: 100%;
-  max-width: 1100px;
-  background: #fff;
-  border-radius: 12px;
-  padding: 32px;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-}
-.credencial-datos { list-style: none; padding: 0; margin: 0 0 20px; color: #555; line-height: 1.8; }
-.credencial-datos strong { color: #222; }
-.credencial-imagenes { display: flex; gap: 16px; flex-wrap: wrap; }
-.credencial-imagenes img { flex: 1 1 320px; max-width: 480px; width: 100%; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
-@media (max-width: 768px) { .credencial-container { padding: 20px; } }
+.ident-enlace-wrapper { width: 100%; max-width: 1100px; display: flex; justify-content: center; }
 .perfil-section {
   padding: 120px 20px 60px;
   min-height: 80vh;

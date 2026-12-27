@@ -17,6 +17,7 @@ const Veredicta = () => import('@/pages/Veredicta.vue');
 const Almanaque = () => import('@/pages/Almanaque.vue');
 const Recursos = () => import('@/pages/Recursos.vue');
 const Perfil = () => import('@/pages/Perfil.vue');
+const Identificacion = () => import('@/pages/Identificacion.vue');
 const Herramientas = () => import('@/pages/Herramientas.vue');
 const JurisprudenciaCsjn = () => import('@/pages/JurisprudenciaCsjn.vue');
 
@@ -43,6 +44,7 @@ const routes = [
   { path: '/almanaque', name: 'Almanaque', component: Almanaque },
   { path: '/recursos', name: 'Recursos', component: Recursos },
   { path: '/perfil', name: 'Perfil', component: Perfil },
+  { path: '/identificacion', name: 'Identificacion', component: Identificacion },
   { path: '/herramientas', name: 'Herramientas', component: Herramientas },
   { path: '/herramientas/jurisprudencia-csjn', name: 'JurisprudenciaCsjn', component: JurisprudenciaCsjn },
   { path: '/hechos', name: 'Hechos', component: Hechos },

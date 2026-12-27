@@ -53,6 +53,10 @@ export const routeSeo = {
     description:
       'Conocé al Dr. Braian Geréz, abogado laboralista en Río Grande, Tierra del Fuego, dedicado a accidentes de trabajo y enfermedades profesionales.'
   },
+  Identificacion: {
+    title: 'Identificación profesional – Dr. Braian Geréz',
+    description: 'Datos profesionales y credencial de abogado del Dr. Braian Isaac Geréz, Matrícula 562 CPARG.'
+  },
   Herramientas: { title: 'Centro de recursos', description: DEFAULT_DESCRIPTION, noindex: true },
   Hechos: {
     title: '1. El hecho: el accidente o la enfermedad',
