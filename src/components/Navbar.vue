@@ -19,6 +19,7 @@
       <nav class="nav" :class="{ 'menu-open': isMenuOpen }">
         <ul class="nav-list">
           <li><router-link to="/" @click="closeMenu">Inicio</router-link></li>
+          <li><router-link to="/perfil" @click="closeMenu">Quién soy</router-link></li>
           <li class="dropdown" @mouseenter="isServicesOpen = true" @mouseleave="isServicesOpen = false">
             <router-link to="/servicios" @click="closeMenu">Servicios <i class="fas fa-caret-down"></i></router-link>
             <ul class="dropdown-menu" v-show="isServicesOpen">

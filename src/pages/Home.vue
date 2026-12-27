@@ -13,6 +13,16 @@
       </router-link>
     </section>
 
+    <!-- Quién soy: acceso visible al perfil y a la formación -->
+    <section class="tool-section">
+      <router-link to="/perfil#formacion" class="tool-card">
+        <span class="tool-badge">QUIÉN SOY</span>
+        <h2>Dr. Braian Geréz · Formación y capacitación</h2>
+        <p>Abogado laboralista desde 2009. Conozca mi trayectoria y los certificados de mis capacitaciones (OIT, Naciones Unidas y otras).</p>
+        <span class="tool-link">Ver perfil y certificados →</span>
+      </router-link>
+    </section>
+
 
     <section class="intro-section">
       <h2 class="intro-title">
