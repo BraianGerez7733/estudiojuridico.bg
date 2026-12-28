@@ -1,5 +1,18 @@
 <template>
-  <div class="timeline-wrapper">
+  <div class="timeline-wrapper" ref="wrapper">
+    <div class="tl-bg" aria-hidden="true">
+      <video
+        ref="bgVideo"
+        class="tl-video"
+        muted
+        loop
+        playsinline
+        preload="none"
+        poster="/assets/accidente-trabajo.jpg"
+      ></video>
+      <div class="tl-veil"></div>
+    </div>
+
     <div class="timeline-header">
       <h2>El Proceso Legal</h2>
       <p>Cronología del Reclamo por Accidente (Timeline).</p>
@@ -64,21 +77,83 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref, onMounted, onBeforeUnmount } from 'vue';
 
 const showHechoVideo = ref(false);
+const wrapper = ref(null);
+const bgVideo = ref(null);
+const VIDEO_SRC = '/assets/fondo-proceso-trabajo.mp4';
+let observer = null;
+
+onMounted(() => {
+  const el = wrapper.value;
+  const vid = bgVideo.value;
+  if (!el || !vid) return;
+
+  const reduce = window.matchMedia
+    && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return; // deja sólo el poster, sin movimiento
+
+  observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        if (!vid.getAttribute('src')) {
+          vid.setAttribute('src', VIDEO_SRC);
+          const play = vid.play();
+          if (play && typeof play.catch === 'function') play.catch(() => {});
+        }
+        observer.disconnect();
+        observer = null;
+      });
+    },
+    { rootMargin: '200px', threshold: 0.01 }
+  );
+  observer.observe(el);
+});
+
+onBeforeUnmount(() => {
+  if (observer) { observer.disconnect(); observer = null; }
+});
 </script>
 
 <style scoped>
 .timeline-wrapper {
+  position: relative;
+  overflow: hidden;
   margin: 60px auto;
   max-width: 1000px;
-  padding: 20px;
+  padding: 40px 20px;
   background-color: #f4f9fd;
   border-radius: 12px;
 }
 
+.tl-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.tl-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.tl-veil {
+  position: absolute;
+  inset: 0;
+  /* velo claro: deja ver el video de fondo pero mantiene legible el texto oscuro */
+  background: linear-gradient(
+    180deg,
+    rgba(244, 249, 253, 0.86) 0%,
+    rgba(244, 249, 253, 0.80) 50%,
+    rgba(244, 249, 253, 0.86) 100%
+  );
+}
+
 .timeline-header {
+  position: relative;
+  z-index: 1;
   text-align: center;
   margin-bottom: 50px;
 }
@@ -93,6 +168,7 @@ const showHechoVideo = ref(false);
 
 .timeline {
   position: relative;
+  z-index: 1;
   max-width: 800px;
   margin: 0 auto;
 }
