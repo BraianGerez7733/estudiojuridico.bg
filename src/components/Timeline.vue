@@ -82,7 +82,7 @@ import { ref, onMounted, onBeforeUnmount } from 'vue';
 const showHechoVideo = ref(false);
 const wrapper = ref(null);
 const bgVideo = ref(null);
-const VIDEO_SRC = '/assets/fondo-proceso-trabajo.mp4';
+const VIDEO_SRC = '/assets/fondo-obra.mp4';
 let observer = null;
 
 onMounted(() => {
