@@ -96,7 +96,7 @@ const showHechoVideo = ref(false);
 const wrapper = ref(null);
 const vidA = ref(null);
 const vidB = ref(null);
-const SRC_A = '/assets/fondo-soldador.mp4';  // izquierda: trabajando / accidente
+const SRC_A = '/assets/fondo-oficios.mp4';   // izquierda: oficios (soldador, carpintería, pintor)
 const SRC_B = '/assets/fondo-abogado.mp4';   // derecha: cliente con el abogado
 let observer = null;
 
