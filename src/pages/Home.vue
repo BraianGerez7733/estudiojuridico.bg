@@ -79,6 +79,9 @@
       <ServicesGrid />
     </section>
 
+    <!-- Franja con video de fondo (carga diferida: no frena el inicio) -->
+    <VideoBlock />
+
     <!-- Nuevo Dashboard con Enlaces Externos -->
     <Dashboard />
 
@@ -121,6 +124,7 @@ import Dashboard from '@/components/Dashboard.vue';
 import ServicesGrid from '@/components/ServicesGrid.vue';
 import Carousel from '@/components/Carousel.vue';
 import Timeline from '@/components/Timeline.vue';
+import VideoBlock from '@/components/VideoBlock.vue';
 </script>
 
 <style scoped>
