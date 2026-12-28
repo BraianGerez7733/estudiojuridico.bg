@@ -1,15 +1,28 @@
 <template>
   <div class="timeline-wrapper" ref="wrapper">
     <div class="tl-bg" aria-hidden="true">
-      <video
-        ref="bgVideo"
-        class="tl-video"
-        muted
-        loop
-        playsinline
-        preload="none"
-        poster="/assets/accidente-trabajo.jpg"
-      ></video>
+      <div class="tl-half tl-half--left">
+        <video
+          ref="vidA"
+          class="tl-video"
+          muted
+          loop
+          playsinline
+          preload="none"
+          poster="/assets/accidente-trabajo.jpg"
+        ></video>
+      </div>
+      <div class="tl-half tl-half--right">
+        <video
+          ref="vidB"
+          class="tl-video"
+          muted
+          loop
+          playsinline
+          preload="none"
+          poster="/assets/accidente-trabajo.jpg"
+        ></video>
+      </div>
       <div class="tl-veil"></div>
     </div>
 
@@ -81,14 +94,22 @@ import { ref, onMounted, onBeforeUnmount } from 'vue';
 
 const showHechoVideo = ref(false);
 const wrapper = ref(null);
-const bgVideo = ref(null);
-const VIDEO_SRC = '/assets/fondo-obra.mp4';
+const vidA = ref(null);
+const vidB = ref(null);
+const SRC_A = '/assets/fondo-trabajo.mp4';   // izquierda: trabajando / accidente
+const SRC_B = '/assets/fondo-abogado.mp4';   // derecha: cliente con el abogado
 let observer = null;
+
+function cargar(vid, src) {
+  if (!vid || vid.getAttribute('src')) return;
+  vid.setAttribute('src', src);
+  const play = vid.play();
+  if (play && typeof play.catch === 'function') play.catch(() => {});
+}
 
 onMounted(() => {
   const el = wrapper.value;
-  const vid = bgVideo.value;
-  if (!el || !vid) return;
+  if (!el) return;
 
   const reduce = window.matchMedia
     && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -98,11 +119,8 @@ onMounted(() => {
     (entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        if (!vid.getAttribute('src')) {
-          vid.setAttribute('src', VIDEO_SRC);
-          const play = vid.play();
-          if (play && typeof play.catch === 'function') play.catch(() => {});
-        }
+        cargar(vidA.value, SRC_A);
+        cargar(vidB.value, SRC_B);
         observer.disconnect();
         observer = null;
       });
@@ -138,6 +156,13 @@ onBeforeUnmount(() => {
   position: absolute;
   inset: 0;
   z-index: 0;
+  overflow: hidden;
+  display: flex;
+}
+.tl-half {
+  position: relative;
+  width: 50%;
+  height: 100%;
   overflow: hidden;
 }
 .tl-video {
